@@ -13,7 +13,6 @@
  (description "The bindings cover the core SDL3 library")
  (depends
    (ocaml (= 5.5.2))
-   (dune (= 3.24.2))
    (ctypes (>= 0.23.0))
    (ctypes-foreign (>= 0.23.0))
    (ocamlfind :with-test))
