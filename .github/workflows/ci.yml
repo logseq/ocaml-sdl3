@@ -31,7 +31,9 @@ jobs:
       - name: Install pinned SDL3
         run: python tooling/install_sdl3.py "$RUNNER_TEMP/sdl3" --github-env
       - name: Install OCaml dependencies
-        run: opam install . --deps-only --with-test -y
+        run: |
+          opam pin add --no-action --yes dune 3.24.2
+          opam install . --deps-only --with-test -y
       - name: Build
         run: opam exec -- dune build @all
       - name: Test ABI, rendering, callbacks and rejected calls
