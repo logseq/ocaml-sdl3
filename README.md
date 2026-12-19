@@ -69,43 +69,7 @@ git checkout release-3.4.12
 ```
 and then follow build instructions.
 
-## Development toolchain
-
-This native bindings project is built and tested with the fixed Logseq OCaml
-toolchain:
-
-- OCaml 5.5.2 (`ocamlc` and `ocamlopt`)
-- opam CLI 2.6.1
-- Dune 3.24.2
-
-Melange and js_of_ocaml are not used by this repository. The SDL3 runtime is
-pinned separately by `tooling/install_sdl3.py` with its checksum and is not
-part of the OCaml toolchain.
-
-These versions are pinned as a set. Do not upgrade any of them independently.
-Changing the toolchain requires explicit coordinated approval across the
-affected Logseq OCaml repositories; after approval, refresh the repository's
-lockfiles, CI lanes and caches, this documentation, and rerun the tests.
-
-Concrete setup and check from a fresh checkout:
-
-```sh
-opam --version # must print 2.6.1
-opam switch create . --no-install --yes \
-  --packages=ocaml-base-compiler.5.5.2,dune.3.24.2
-opam install . --deps-only --with-test -y
-bash tooling/check_toolchain.sh
-```
-
-The switch invariant holds the exact compiler and build tool, so subsequent
-opam installs cannot float Dune. The check script verifies the installed tool
-and package versions. CI runs the same check after dependency installation and
-before builds.
-
-```sh
-opam exec -- dune build @all
-opam exec -- dune runtest
-```
+Development uses pinned OCaml 5.5.2, opam 2.6.1, and Dune 3.24.2 (declared in `dune-project`; do not upgrade independently).
 
 
 # Try examples
