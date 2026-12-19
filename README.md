@@ -69,6 +69,8 @@ git checkout release-3.4.12
 ```
 and then follow build instructions.
 
+Development uses pinned OCaml 5.5.2, opam 2.6.1, and Dune 3.24.2; package dependencies are declared in `dune-project`; do not upgrade independently.
+
 
 # Try examples
 
