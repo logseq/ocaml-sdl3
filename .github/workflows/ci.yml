@@ -22,7 +22,18 @@ jobs:
           python-version: '3.12'
       - uses: ocaml/setup-ocaml@v3
         with:
-          ocaml-compiler: '5.5.1'
+          ocaml-compiler: '5.5.2'
+          cache: true
+          cache-prefix: v3-ocaml-5.5.2-dune-3.24.2
+      - name: Verify pinned opam client
+        run: |
+          actual="$(opam --version)"
+          if [ "$actual" != "2.6.1" ]; then
+            echo "opam client drift: got $actual, expected 2.6.1" >&2
+            exit 1
+          fi
+      - name: Install pinned OCaml toolchain
+        run: opam install --yes dune.3.24.2
       - name: Install Linux window and audio development libraries
         if: runner.os == 'Linux'
         run: |
@@ -32,6 +43,8 @@ jobs:
         run: python tooling/install_sdl3.py "$RUNNER_TEMP/sdl3" --github-env
       - name: Install OCaml dependencies
         run: opam install . --deps-only --with-test -y
+      - name: Verify pinned OCaml toolchain
+        run: bash tooling/check_toolchain.sh
       - name: Build
         run: opam exec -- dune build @all
       - name: Test ABI, rendering, callbacks and rejected calls
